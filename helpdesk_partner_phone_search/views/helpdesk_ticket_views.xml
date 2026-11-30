@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="helpdesk_ticket_view_form_partner_phone_search" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.partner.phone.search</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="attributes">
+                <attribute name="context">{'default_phone': partner_phone, 'search_partner_by_phone': True}</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>
