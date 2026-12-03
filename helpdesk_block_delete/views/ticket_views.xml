@@ -8,6 +8,13 @@
             <xpath expr="/form" position="attributes">
                 <attribute name="delete">0</attribute>
             </xpath>
+            <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <widget name="web_ribbon" title="Spam" bg_color="text-bg-warning" invisible="not spam"/>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="spam"/>
+                <field name="spam_date" invisible="not spam"/>
+            </xpath>
         </field>
     </record>
 
@@ -19,6 +26,17 @@
             <xpath expr="/list" position="attributes">
                 <attribute name="delete">0</attribute>
             </xpath>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_search_spam" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.search.spam</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_tickets_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="archive" position="after">
+                <filter string="Spam" name="spam" domain="[('spam', '=', True), ('active', '=', False)]"/>
+            </filter>
         </field>
     </record>
 </odoo>
