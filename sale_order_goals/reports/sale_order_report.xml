@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================= -->
+    <!-- SALE ORDER DOCUMENT: "Sale Order" layout                      -->
+    <!-- ============================================================= -->
+    <template id="goal_report_saleorder_document" inherit_id="sale.report_saleorder_document">
+        <!-- Force the Outfit font across the whole report (font-family only,
+             so the explicit inline font-sizes below are preserved). -->
+        <xpath expr="//t[@t-set='doc']" position="before">
+            <style>
+                {
+                    font-family: 'Outfit', sans-serif !important;
+                }
+                <!--+1px a tutto ciò che segue il titolo "Offerta Economica":
+                   informations, tabella prodotti, totali, note e firma.
+                   Il selettore ~ colpisce solo i fratelli diretti del titolo,
+                   i figli ereditano: l'aumento non si somma negli annidati. */-->
+                .o_offerta_title ~ * {
+                    font-size: calc(1em + 10px);
+                }
+            </style>
+        </xpath>
+
+        <!-- ========================================================= -->
+        <!-- Blocks placed before the informations block, in order:    -->
+        <!--   Obiettivi + page break                                  -->
+        <!--   Offerta Economica                                       -->
+        <!-- followed by informations (dates, salesperson) and the     -->
+        <!-- product table.                                            -->
+        <!-- ========================================================= -->
+        <xpath expr="//div[@id='informations']" position="before">
+
+            <!-- OBIETTIVI + INTERRUZIONE DI PAGINA -->
+            <div t-if="doc.sale_goals" class="mb-3" name="sale_goals">
+                <div style="margin-top: 5px; margin-bottom: 15px; text-align: left; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 37px; line-height: 1.1; color: #7a9a01;">
+                    Obiettivi
+                </div>
+                <div t-field="doc.sale_goals"/>
+            </div>
+            <div t-if="doc.sale_goals" style="page-break-after: always;" name="sale_goals_page_break"/>
+
+            <!-- OFFERTA ECONOMICA -->
+            <!-- La classe o_offerta_title è usata dalla regola CSS in testa
+                 per ingrandire di 1px tutto il contenuto che segue. -->
+            <div class="o_offerta_title" style="margin-top: 5px; margin-bottom: 15px; text-align: left; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 37px; line-height: 1.1; color: #7a9a01;">
+                Offerta Economica
+            </div>
+
+        </xpath>
+
+    </template>
+
+</odoo>

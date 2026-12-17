@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_goal_form_view" model="ir.ui.view">
+        <field name="name">sale.order.goal.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="reference_contact" domain="[('parent_id', '=', partner_id)]"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Obiettivi" name="target">
+                    <label for="sale_goals" string="Obiettivi:"/>
+                    <field name="sale_goals" />
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
