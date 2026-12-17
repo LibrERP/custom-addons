@@ -603,6 +603,35 @@ class ContractLine(models.Model):
             )
         return first_date_invoiced, last_date_invoiced, recurring_next_date
 
+    @api.constrains("recurring_next_date", "date_start")
+    def _check_recurring_next_date_start_date(self):
+        """For pre-paid with offset <= 0, the first invoice legitimately
+        lands before date_start (e.g. date_start 01/01, offset -4 → invoice
+        on 28/12). Upstream forbids rnd < date_start; for those lines check
+        the service period instead: the period being invoiced must not
+        start before date_start."""
+        relaxed = self.filtered(
+            lambda r: (
+                r.recurring_invoicing_type == "pre-paid"
+                and r.recurring_invoicing_offset <= 0
+            )
+        )
+        super(ContractLine, self - relaxed)._check_recurring_next_date_start_date()
+        for rec in relaxed:
+            if (
+                rec.display_type not in ("line_section", "line_note")
+                and rec.date_start
+                and rec.next_period_date_start
+                and rec.next_period_date_start < rec.date_start
+            ):
+                raise ValidationError(
+                    _(
+                        "You can't have a service period starting before "
+                        "the start of the contract line '%s'"
+                    )
+                    % rec.name
+                )
+
     @api.constrains(
         "date_start", "date_end", "last_date_invoiced", "recurring_next_date"
     )
