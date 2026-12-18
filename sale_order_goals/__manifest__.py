@@ -3,10 +3,10 @@
 # noinspection PyStatementEffect
 {
     'name': 'Sale Order Goals',
-    'version': '18.0.0.0',
+    'version': '18.0.0.1',
     'category': 'Sale',
     'summary': """Sale Order Customization:
-    - adds Sale Goals in Sale Order and Sale Order report
+    - adds Sale Goals in Sale Order, Sale Order Template and Sale Order Report
     """,
 
     'author': 'Codebeex srl',
@@ -14,7 +14,8 @@
     'license': 'AGPL-3',
     'depends': [
         'base',
-        'sale'
+        'sale',
+        'sale_management'
     ],
     'data': [
         'views/sale_order_views.xml',

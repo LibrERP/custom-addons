@@ -8,7 +8,7 @@
              so the explicit inline font-sizes below are preserved). -->
         <xpath expr="//t[@t-set='doc']" position="before">
             <style>
-                {
+                .article, .article * {
                     font-family: 'Outfit', sans-serif !important;
                 }
                 <!--+1px a tutto ciò che segue il titolo "Offerta Economica":
@@ -37,7 +37,7 @@
                 </div>
                 <div t-field="doc.sale_goals"/>
             </div>
-            <div t-if="doc.sale_goals" style="page-break-after: always;" name="sale_goals_page_break"/>
+            <div t-if="doc.sale_goals and doc.use_page_break" style="page-break-after: always;" name="sale_goals_page_break"/>
 
             <!-- OFFERTA ECONOMICA -->
             <!-- La classe o_offerta_title è usata dalla regola CSS in testa
