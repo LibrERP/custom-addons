@@ -103,8 +103,24 @@ class AccountMove(models.Model):
                 ir_sequence_date=date,
                 ir_sequence_date_range=range_date,
             )._get_prefix_suffix()
-            return sequence, date_range, prefix, suffix
+            if self._sequence_check_in_register(prefix, suffix):
+                return sequence, date_range, prefix, suffix
         return False
+
+    def _sequence_check_in_register(self, prefix, suffix):
+        """A move keeps its number when (re)posted: if it already has one, it
+        belongs to the register its number fits. A number from another
+        register (e.g. NAC/2026/0001 in a journal now numbering 2026/...,
+        or an old prefix) is not this register's business."""
+        self.ensure_one()
+        if self.name and self.name != "/":
+            number_re = self._sequence_check_regex(prefix, suffix)
+            return bool(number_re.match(self.name))
+        return True
+
+    @staticmethod
+    def _sequence_check_regex(prefix, suffix):
+        return re.compile("^%s(\\d+)%s$" % (re.escape(prefix), re.escape(suffix)))
 
     def _sequence_check_problems(self, key, new_numbers=None):
         """Return a list of problem descriptions (plain strings) for a register.
@@ -114,9 +130,7 @@ class AccountMove(models.Model):
         """
         sequence, date_range, prefix, suffix = key
         new_numbers = new_numbers or {}
-        number_re = re.compile(
-            "^%s(\\d+)%s$" % (re.escape(prefix), re.escape(suffix))
-        )
+        number_re = self._sequence_check_regex(prefix, suffix)
         journals = self.env["account.journal"].search(
             [
                 "|",

@@ -3,7 +3,7 @@
 # noinspection PyStatementEffect
 {
     'name': 'Invoice sequence check',
-    'version': '16.0.0.1',
+    'version': '16.0.0.2',
     'category': 'Accounting',
     'summary': 'Warn about holes and out-of-order dates in invoice numbering',
     'description': """
