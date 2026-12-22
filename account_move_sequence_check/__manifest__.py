@@ -3,7 +3,7 @@
 # noinspection PyStatementEffect
 {
     'name': 'Invoice sequence check',
-    'version': '16.0.0.3',
+    'version': '16.0.0.4',
     'category': 'Accounting',
     'summary': 'Warn about holes and out-of-order dates in invoice numbering',
     'description': """
@@ -14,6 +14,8 @@ deleted invoice) and no number dated before a lower one.
   the user can confirm anyway or go back and fix them.
 * The Export Electronic Invoice wizard shows the same problems as an alert at
   the top: the user can export anyway or cancel.
+* The journal form shows the next number of its sequences for the current
+  period, editable by accounting managers (who have no access to sequences).
     """,
     'author': 'Codebeex srl',
     'website': 'https://github.com/LibrERP/custom-addons',
@@ -28,5 +30,6 @@ deleted invoice) and no number dated before a lower one.
         'wizard/account_move_sequence_check_wizard_views.xml',
         'wizard/wizard_export_fatturapa_views.xml',
         'views/account_move_views.xml',
+        'views/account_journal_views.xml',
     ],
 }

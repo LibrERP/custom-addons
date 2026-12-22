@@ -169,3 +169,31 @@ msgstr ""
 msgid "You can export anyway, or cancel and correct the numbering first."
 msgstr ""
 "Puoi esportare comunque, oppure annullare e correggere prima la numerazione."
+
+#. module: account_move_sequence_check
+#: model:ir.model.fields,field_description:account_move_sequence_check.field_account_journal__sequence_number_next
+msgid "Next number"
+msgstr "Prossimo numero"
+
+#. module: account_move_sequence_check
+#: model:ir.model.fields,field_description:account_move_sequence_check.field_account_journal__refund_sequence_number_next
+msgid "Credit note next number"
+msgstr "Prossimo numero note di credito"
+
+#. module: account_move_sequence_check
+#: model:ir.model.fields,help:account_move_sequence_check.field_account_journal__refund_sequence_number_next
+#: model:ir.model.fields,help:account_move_sequence_check.field_account_journal__sequence_number_next
+msgid ""
+"Number the next entry of the current period will get. Changing it changes "
+"the sequence, so it applies to every journal using the same sequence."
+msgstr ""
+"Numero che riceverà la prossima registrazione del periodo corrente. "
+"Modificarlo modifica la sequenza, quindi vale per tutti i registri che "
+"usano la stessa sequenza."
+
+#. module: account_move_sequence_check
+#. odoo-python
+#: code:addons/account_move_sequence_check/models/account_journal.py:0
+#, python-format
+msgid "Only accounting managers can change the next number."
+msgstr "Solo i responsabili della contabilità possono modificare il prossimo numero."

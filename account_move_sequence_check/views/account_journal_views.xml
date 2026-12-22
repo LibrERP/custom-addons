@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Accountants have no access to sequences: show (and let managers edit)
+         the next number of the current period right on the journal -->
+    <record id="view_account_journal_form" model="ir.ui.view">
+        <field name="name">account.journal.form.sequence.check</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account_move_name_sequence.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <field name="sequence_id" position="after">
+                <field name="sequence_number_next"
+                       groups="account.group_account_manager"/>
+                <field name="sequence_number_next" readonly="1"
+                       groups="!account.group_account_manager"/>
+            </field>
+            <field name="refund_sequence_id" position="after">
+                <field name="refund_sequence_number_next"
+                       attrs="{'invisible': ['|', ('type', 'not in', ('sale', 'purchase')), ('refund_sequence', '=', False)]}"
+                       groups="account.group_account_manager"/>
+                <field name="refund_sequence_number_next" readonly="1"
+                       attrs="{'invisible': ['|', ('type', 'not in', ('sale', 'purchase')), ('refund_sequence', '=', False)]}"
+                       groups="!account.group_account_manager"/>
+            </field>
+        </field>
+    </record>
+</odoo>
