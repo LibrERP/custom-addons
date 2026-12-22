@@ -155,18 +155,37 @@ class AccountMove(models.Model):
             match = number_re.match(move.name)
             if match:
                 number = int(match.group(1))
-                by_number[number].append(move.name)
+                by_number[number].append(move)
                 dates[number] = move._sequence_check_date()
-        dates.update(new_numbers)
 
         problems = []
         for number in sorted(by_number):
-            names = by_number[number]
-            if len(names) > 1:
+            used_by = by_number[number]
+            if len(used_by) > 1:
                 problems.append(
-                    _("Number %(name)s is used %(count)s times.")
-                    % {"name": names[0], "count": len(names)}
+                    _("Number %(name)s is used %(count)s times (%(journals)s).")
+                    % {
+                        "name": used_by[0].name,
+                        "count": len(used_by),
+                        "journals": ", ".join(
+                            move.journal_id.code for move in used_by
+                        ),
+                    }
                 )
+        for number in sorted(set(new_numbers) & set(by_number)):
+            problems.append(
+                _(
+                    "The invoice would get number %(name)s, already used in "
+                    "journal %(journals)s."
+                )
+                % {
+                    "name": by_number[number][0].name,
+                    "journals": ", ".join(
+                        move.journal_id.code for move in by_number[number]
+                    ),
+                }
+            )
+        dates.update(new_numbers)
         problems += self._sequence_check_holes(
             sequence, date_range, prefix, suffix, set(by_number) | set(new_numbers)
         )

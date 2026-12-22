@@ -119,8 +119,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_move_sequence_check/models/account_move.py:0
 #, python-format
-msgid "Number %(name)s is used %(count)s times."
-msgstr "Il numero %(name)s è usato %(count)s volte."
+msgid "Number %(name)s is used %(count)s times (%(journals)s)."
+msgstr "Il numero %(name)s è usato %(count)s volte (%(journals)s)."
+
+#. module: account_move_sequence_check
+#. odoo-python
+#: code:addons/account_move_sequence_check/models/account_move.py:0
+#, python-format
+msgid ""
+"The invoice would get number %(name)s, already used in journal "
+"%(journals)s."
+msgstr ""
+"La fattura riceverebbe il numero %(name)s, già usato nel registro "
+"%(journals)s."
 
 #. module: account_move_sequence_check
 #. odoo-python
